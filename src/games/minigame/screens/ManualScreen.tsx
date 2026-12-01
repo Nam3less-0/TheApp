@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { useMinigame } from '../context';
-import { MINIGAMES, TOTAL_GAMES } from '../engines';
+import { MINIGAMES } from '../engines';
 import MinigamePanel, { MinigamePageWrap, PrimaryButton } from '../components/MinigamePanel';
 
 export default function ManualScreen() {
@@ -11,7 +11,7 @@ export default function ManualScreen() {
     <MinigamePageWrap>
       <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }}>
         <p className="mb-2 text-center font-mono text-[11px] uppercase tracking-[0.2em]" style={{ color: game.accent }}>
-          Game {state.gameIndex + 1} of {TOTAL_GAMES}
+          Your pick
         </p>
         <div className="mb-2 flex items-center justify-center gap-2.5">
           <span className="text-3xl" aria-hidden="true">
@@ -59,6 +59,13 @@ export default function ManualScreen() {
       </MinigamePanel>
 
       <PrimaryButton onClick={() => dispatch({ type: 'BEGIN_GAME' })}>Begin</PrimaryButton>
+      <button
+        type="button"
+        onClick={() => dispatch({ type: 'CANCEL_PICK' })}
+        className="mt-3 w-full rounded-xl border border-line px-4 py-3 font-body text-sm font-semibold text-text-mid transition-colors hover:border-line-bright hover:text-text-hi"
+      >
+        Pick a different game
+      </button>
     </MinigamePageWrap>
   );
 }

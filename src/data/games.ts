@@ -88,7 +88,7 @@ export const games: GameEntry[] = [
   {
     id: 'minigame',
     title: 'Minigame',
-    description: 'Three games, one winner — deduction, silent teamwork, and card nerve.',
+    description: 'Pick a game or shuffle one — deduction, teamwork, cards, and a live auction.',
     metal: 'violet',
     status: 'playable',
     icon: MinigameIcon,

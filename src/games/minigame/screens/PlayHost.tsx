@@ -1,5 +1,5 @@
 import { useMinigame } from '../context';
-import { MINIGAMES, TOTAL_GAMES } from '../engines';
+import { MINIGAMES } from '../engines';
 import { MinigamePageWrap } from '../components/MinigamePanel';
 import RulesSheet from '../components/RulesSheet';
 import type { GameOutcome } from '../types';
@@ -26,9 +26,11 @@ export default function PlayHost() {
           >
             {game.title}
           </span>
-          <span className="shrink-0 font-mono text-[10px] text-text-low">
-            {state.gameIndex + 1}/{TOTAL_GAMES}
-          </span>
+          {state.history.length > 0 && (
+            <span className="shrink-0 font-mono text-[10px] text-text-low">
+              Game {state.history.length + 1}
+            </span>
+          )}
         </div>
         <RulesSheet game={game} />
       </div>

@@ -61,8 +61,10 @@ export interface MinigameSession {
 }
 
 export type MinigameAction =
-  | { type: 'START' }
+  | { type: 'SELECT_GAME'; index: number }
+  | { type: 'CANCEL_PICK' }
   | { type: 'BEGIN_GAME' }
   | { type: 'RESOLVE_GAME'; outcome: GameOutcome }
-  | { type: 'NEXT_GAME' }
+  | { type: 'PICK_ANOTHER' }
+  | { type: 'END_NIGHT' }
   | { type: 'RESTART' };

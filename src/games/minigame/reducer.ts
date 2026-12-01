@@ -1,5 +1,5 @@
 import type { MinigameAction, MinigameSession } from './types';
-import { MINIGAMES, TOTAL_GAMES } from './engines';
+import { MINIGAMES } from './engines';
 import { createFixedPlayers } from './utils';
 
 export const initialMinigameState: MinigameSession = {
@@ -12,8 +12,15 @@ export const initialMinigameState: MinigameSession = {
 
 export function minigameReducer(state: MinigameSession, action: MinigameAction): MinigameSession {
   switch (action.type) {
-    case 'START': {
-      return { ...state, phase: 'manual', gameIndex: 0, lastOutcome: null };
+    case 'SELECT_GAME': {
+      if (state.phase !== 'lobby') return state;
+      if (action.index < 0 || action.index >= MINIGAMES.length) return state;
+      return { ...state, phase: 'manual', gameIndex: action.index, lastOutcome: null };
+    }
+
+    case 'CANCEL_PICK': {
+      if (state.phase !== 'manual') return state;
+      return { ...state, phase: 'lobby', lastOutcome: null };
     }
 
     case 'BEGIN_GAME': {
@@ -47,13 +54,15 @@ export function minigameReducer(state: MinigameSession, action: MinigameAction):
       };
     }
 
-    case 'NEXT_GAME': {
+    case 'PICK_ANOTHER': {
       if (state.phase !== 'result') return state;
-      const nextIndex = state.gameIndex + 1;
-      if (nextIndex >= TOTAL_GAMES) {
-        return { ...state, phase: 'final' };
-      }
-      return { ...state, phase: 'manual', gameIndex: nextIndex, lastOutcome: null };
+      return { ...state, phase: 'lobby', lastOutcome: null };
+    }
+
+    case 'END_NIGHT': {
+      if (state.phase !== 'result' && state.phase !== 'lobby') return state;
+      if (state.history.length === 0) return state;
+      return { ...state, phase: 'final', lastOutcome: null };
     }
 
     case 'RESTART': {

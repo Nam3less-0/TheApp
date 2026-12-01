@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { useMinigame } from '../context';
-import { MINIGAMES, TOTAL_GAMES } from '../engines';
+import { MINIGAMES } from '../engines';
 import MinigamePanel, { MinigamePageWrap, PrimaryButton } from '../components/MinigamePanel';
 import Scoreboard from '../components/Scoreboard';
 
@@ -8,12 +8,11 @@ export default function ResultScreen() {
   const { state, dispatch } = useMinigame();
   const game = MINIGAMES[state.gameIndex];
   const latest = state.history[state.history.length - 1];
-  const isLast = state.gameIndex + 1 >= TOTAL_GAMES;
 
   return (
     <MinigamePageWrap>
       <p className="mb-1 text-center font-mono text-[11px] uppercase tracking-[0.18em] text-text-low">
-        {game.glyph} {game.title} &middot; game {state.gameIndex + 1} of {TOTAL_GAMES}
+        {game.glyph} {game.title}
       </p>
 
       <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }}>
@@ -51,9 +50,16 @@ export default function ResultScreen() {
         <Scoreboard players={state.players} deltas={latest?.deltas} />
       </MinigamePanel>
 
-      <PrimaryButton onClick={() => dispatch({ type: 'NEXT_GAME' })}>
-        {isLast ? 'See final standings' : `Continue to ${MINIGAMES[state.gameIndex + 1]?.title}`}
-      </PrimaryButton>
+      <div className="flex flex-col gap-3">
+        <PrimaryButton onClick={() => dispatch({ type: 'PICK_ANOTHER' })}>Pick another game</PrimaryButton>
+        <button
+          type="button"
+          onClick={() => dispatch({ type: 'END_NIGHT' })}
+          className="w-full rounded-xl border border-line px-4 py-3 font-body text-sm font-semibold text-text-mid transition-colors hover:border-line-bright hover:text-text-hi"
+        >
+          End the night
+        </button>
+      </div>
     </MinigamePageWrap>
   );
 }

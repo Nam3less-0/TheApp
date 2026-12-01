@@ -30,7 +30,7 @@ export default function FinalResultsScreen() {
     <MinigamePageWrap>
       <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>
         <p className="mb-1 text-center font-mono text-[11px] uppercase tracking-[0.2em] text-[#B39DFF]">
-          All three games complete
+          That&rsquo;s the night
         </p>
         <h1 className="mb-2 text-center font-display text-[28px] font-extrabold tracking-[-0.5px] text-text-hi sm:text-[32px]">
           Final standings
@@ -130,7 +130,7 @@ export default function FinalResultsScreen() {
         <p className="mb-3 font-body text-sm font-bold text-text-hi">Game by game</p>
         <ul className="flex flex-col gap-2.5">
           {state.history.map((h, i) => (
-            <li key={h.gameId} className="rounded-xl border border-line bg-surface px-3.5 py-2.5">
+            <li key={`${h.gameId}-${i}`} className="rounded-xl border border-line bg-surface px-3.5 py-2.5">
               <div className="mb-1 flex items-center gap-2">
                 <span className="text-sm" aria-hidden="true">
                   {h.glyph}
