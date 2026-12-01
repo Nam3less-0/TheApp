@@ -395,7 +395,7 @@ export default function CratesPlay({ players, onResolve }: GameProps) {
           </div>
 
           <p className="mb-4 text-center font-body text-[12px] text-text-low">
-            Compare what everyone claimed. Only three crates can genuinely be safe.
+            Compare what everyone claimed. Four crates are safe. Three players may hold real information, and one of them is lying.
           </p>
 
           <PrimaryButton onClick={() => setPhase('vote-gate')}>Move to secret votes</PrimaryButton>
@@ -593,15 +593,15 @@ export default function CratesPlay({ players, onResolve }: GameProps) {
         </p>
 
         <div className="mb-5 grid grid-cols-5 gap-2">
-          {round.crates.map((c) => (
-            <CrateTile
-              key={c}
-              label={c}
-              opened={c === openedCrate}
-              rigged={c === round.riggedCrate}
-              revealAll
-            />
-          ))}
+            {round.crates.map((c) => (
+              <CrateTile
+                key={c}
+                label={c}
+                opened={c === openedCrate}
+                rigged={c === round.riggedCrate}
+                revealAll={found || roundNumber === 2}
+              />
+            ))}
         </div>
 
         <AnimatePresence>

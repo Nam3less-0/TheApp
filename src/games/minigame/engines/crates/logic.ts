@@ -90,7 +90,10 @@ export function roleBriefing(role: CrateRole, round: CratesRound): { headline: s
     case 'SABOTEUR':
       return {
         headline: `Crate ${round.riggedCrate} is rigged`,
-        detail: 'Keep the group away from it. If they open any safe crate, you win.',
+        detail:
+          round.birdseyeSafe.length > 0
+            ? 'Keep the group away from it. A miss only removes that crate — they get a second try. You win if both rounds miss.'
+            : 'Last chance. If they open any other crate, you win.',
       };
     case 'BIRDSEYE':
       return round.birdseyeSafe.length > 0

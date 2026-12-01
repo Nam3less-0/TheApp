@@ -63,7 +63,6 @@ export default function LadderPlay({ players, onResolve }: GameProps) {
   const currentSeat = players[seatIndex];
   const prize = prizes[roundIndex];
   const nextPrize = prizes[roundIndex + 1];
-  const prizeAfter = prizes[roundIndex + 2];
 
   function playCard(card: number) {
     const nextPlays = { ...plays, [currentSeat.id]: card };
@@ -121,7 +120,7 @@ export default function LadderPlay({ players, onResolve }: GameProps) {
       const isWinner = points[p.id] === top;
       deltas[p.id] = isWinner ? (winners.length > 1 ? 3 : 5) : 0;
     });
-    // Second place (if not tied for first) gets a consolation point.
+    // Runner-up gets +2. The next distinct score gets +1, so third place is worth something.
     const nonWinners = ranked.filter((p) => points[p.id] !== top);
     if (nonWinners.length > 0) {
       const secondBest = Math.max(...nonWinners.map((p) => points[p.id]));
@@ -130,6 +129,15 @@ export default function LadderPlay({ players, onResolve }: GameProps) {
         .forEach((p) => {
           deltas[p.id] = 2;
         });
+      const belowSecond = nonWinners.filter((p) => points[p.id] !== secondBest);
+      if (belowSecond.length > 0) {
+        const thirdBest = Math.max(...belowSecond.map((p) => points[p.id]));
+        belowSecond
+          .filter((p) => points[p.id] === thirdBest)
+          .forEach((p) => {
+            deltas[p.id] = 1;
+          });
+      }
     }
 
     onResolve({
@@ -166,8 +174,8 @@ export default function LadderPlay({ players, onResolve }: GameProps) {
             The catch
           </p>
           <p className="font-body text-[12.5px] leading-snug text-text-mid">
-            Everyone can see which cards everyone else has already spent, and you can see the next two
-            prizes coming. Match the highest card and nobody wins it.
+            Everyone can see which cards are already spent, and the next prize. Match the highest card
+            and that prize burns, so the card that wins is the highest one nobody else matched.
           </p>
         </div>
 
@@ -180,7 +188,7 @@ export default function LadderPlay({ players, onResolve }: GameProps) {
   if (phase === 'gate') {
     return (
       <>
-        <PrizeHeader prize={prize} nextPrize={nextPrize} prizeAfter={prizeAfter} roundIndex={roundIndex} />
+        <PrizeHeader prize={prize} nextPrize={nextPrize} roundIndex={roundIndex} />
         <MinigamePanel>
           <div className="flex min-h-[200px] flex-col items-center justify-center gap-3 text-center">
             <PlayerAvatar name={currentSeat.name} size="lg" />
@@ -203,7 +211,7 @@ export default function LadderPlay({ players, onResolve }: GameProps) {
     const hand = hands[currentSeat.id];
     return (
       <>
-        <PrizeHeader prize={prize} nextPrize={nextPrize} prizeAfter={prizeAfter} roundIndex={roundIndex} />
+        <PrizeHeader prize={prize} nextPrize={nextPrize} roundIndex={roundIndex} />
         <MinigamePanel>
           <p className="mb-3 text-center font-mono text-[11px] uppercase tracking-[0.14em] text-text-low">
             {currentSeat.name} &mdash; play a card
@@ -270,7 +278,7 @@ export default function LadderPlay({ players, onResolve }: GameProps) {
     const latest = history[history.length - 1];
     return (
       <>
-        <PrizeHeader prize={prize} nextPrize={nextPrize} prizeAfter={prizeAfter} roundIndex={roundIndex} />
+        <PrizeHeader prize={prize} nextPrize={nextPrize} roundIndex={roundIndex} />
         <MinigamePanel>
           <div className="mb-4 grid grid-cols-4 gap-2">
             {players.map((p, i) => {
@@ -334,12 +342,10 @@ export default function LadderPlay({ players, onResolve }: GameProps) {
 function PrizeHeader({
   prize,
   nextPrize,
-  prizeAfter,
   roundIndex,
 }: {
   prize: number;
   nextPrize?: number;
-  prizeAfter?: number;
   roundIndex: number;
 }) {
   return (
@@ -348,9 +354,7 @@ function PrizeHeader({
         <span className="font-mono text-[10px] uppercase tracking-wider text-text-low">
           Prize {roundIndex + 1} of {ROUNDS}
         </span>
-        <span className="font-mono text-[10px] uppercase tracking-wider text-text-low">
-          Coming up
-        </span>
+        <span className="font-mono text-[10px] uppercase tracking-wider text-text-low">Next</span>
       </div>
       <div className="flex items-center gap-2">
         <div
@@ -359,23 +363,15 @@ function PrizeHeader({
         >
           {prize}
         </div>
-        <div className="ml-auto flex gap-2">
-          {[nextPrize, prizeAfter].map((v, i) =>
-            v === undefined ? (
-              <div
-                key={i}
-                className="flex h-9 w-9 items-center justify-center rounded-lg border border-dashed border-line font-mono text-[11px] text-text-low"
-              >
-                &mdash;
-              </div>
-            ) : (
-              <div
-                key={i}
-                className="flex h-9 w-9 items-center justify-center rounded-lg border border-line bg-surface font-display text-sm font-bold text-text-mid"
-              >
-                {v}
-              </div>
-            ),
+        <div className="ml-auto">
+          {nextPrize === undefined ? (
+            <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-dashed border-line font-mono text-[11px] text-text-low">
+              &mdash;
+            </div>
+          ) : (
+            <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-line bg-surface font-display text-sm font-bold text-text-mid">
+              {nextPrize}
+            </div>
           )}
         </div>
       </div>

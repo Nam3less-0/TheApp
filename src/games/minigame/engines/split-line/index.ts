@@ -9,15 +9,13 @@ export const splitLineEngine: MinigameEngine = {
   glyph: '⚔️',
   manual: {
     premise:
-      'Five contested zones worth 1, 1, 2, 2 and 3 points. Nine points on the table, so five wins the battle. Teams are drawn at random and you place tokens one at a time, out in the open, alternating sides.',
+      'Five zones worth 1, 1, 2, 2 and 3. Teams of two, no talking. Each player secretly drops three tokens, then one random zone doubles.',
     howToPlay: [
-      'NO TALKING \u2014 not to your partner, not to anyone. Their placements are the only signal you get.',
-      'Teams alternate placing a single token at a time. Everything is visible to everyone.',
-      'Each team has 12 tokens; the team going first gets 13 to offset losing the last word.',
-      'A zone goes to whoever has more tokens on it. Equal tokens = nobody scores it.',
-      'Overflow is wasted \u2014 you only need one more token than the other side, so stacking the 3-point zone is usually a trap.',
-      'At a random point each battle your team unlocks a STRIKE (announced loudly). Instead of placing a token you may spend it to delete one enemy token from a zone \u2014 once per team, per battle. Costs you the turn.',
-      'Best of three battles. Zone values reshuffle every battle and the starting team alternates.',
+      'NO TALKING \u2014 not to your partner, not to anyone. You have to guess the same plan.',
+      'Each player secretly places exactly 3 tokens across the five zones. Pass the iPad; earlier drops stay hidden.',
+      'A zone goes to whoever has more tokens on it. You only need one more than the other side, so piling all three on the 3 wins that zone and gives away the rest.',
+      'After everyone locks in, one random zone becomes the Swing and is worth double. If that zone is tied and both teams are on it, a coin flip awards it. An empty swing scores nothing. Every other tie scores nothing.',
+      'Best of three battles. Zone values reshuffle every battle.',
     ],
     scoring: [
       'Winning team: +4 each.',
