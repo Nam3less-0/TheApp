@@ -1,0 +1,447 @@
+@import 'tailwindcss';
+@config '../tailwind.config.js';
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    margin: 0;
+    min-height: 100svh;
+    font-family: theme('fontFamily.body');
+    color: theme('colors.text-hi');
+    background-color: theme('colors.void');
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  #root {
+    min-height: 100svh;
+    position: relative;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+  }
+
+  /* The Bet — animations */
+  @keyframes timerPulse {
+    0% {
+      transform: scale(0.9);
+      opacity: 0.5;
+    }
+    100% {
+      transform: scale(1.15);
+      opacity: 0;
+    }
+  }
+
+  @keyframes countPulse {
+    0%,
+    100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+    50% {
+      transform: scale(1.05);
+      opacity: 0.85;
+    }
+  }
+
+  @keyframes betGoFlash {
+    0% {
+      transform: scale(0.6);
+    }
+    60% {
+      transform: scale(1.1);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  @keyframes betShimmerSweep {
+    0% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(100%);
+    }
+  }
+
+  @keyframes categoryShimmer {
+    0% {
+      left: -30%;
+    }
+    100% {
+      left: 130%;
+    }
+  }
+
+  @keyframes verdictSlide {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes betBevelIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  .bet-corner-brackets::before,
+  .bet-corner-brackets::after {
+    content: '';
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    pointer-events: none;
+    opacity: 0.3;
+  }
+
+  .bet-corner-brackets::before {
+    top: 0;
+    left: 0;
+    border-top: 1px solid #c9a44a;
+    border-left: 1px solid #c9a44a;
+  }
+
+  .bet-corner-brackets::after {
+    bottom: 0;
+    right: 0;
+    border-bottom: 1px solid #c9a44a;
+    border-right: 1px solid #c9a44a;
+  }
+
+  .bet-shimmer-sweep::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(234, 200, 112, 0.25),
+      transparent
+    );
+    animation: betShimmerSweep 0.3s ease forwards;
+  }
+
+  .bet-category-shimmer::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -30%;
+    width: 30%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(234, 200, 112, 0.35),
+      transparent
+    );
+    animation: categoryShimmer 4s linear infinite;
+  }
+
+  .bet-go-flash {
+    animation: betGoFlash 0.4s ease forwards;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bet-reel-track,
+    .bet-shimmer-sweep::before,
+    .bet-category-shimmer::after,
+    .bet-go-flash,
+    .bet-timer-pulse,
+    .bet-verdict-badge {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+
+  /* House of Cards — Onyx & Crimson parlour palette, scoped to the game shell */
+  .hoc-game-shell {
+    --hoc-onyx: #0c0b10;
+    --hoc-panel: #17151d;
+    --hoc-panel-raised: #201d28;
+    --hoc-crimson: #a9203a;
+    --hoc-crimson-bright: #d6294a;
+    --hoc-brass: #a9853a;
+    --hoc-pewter: #8b8fa3;
+    --hoc-line: rgba(169, 133, 58, 0.22);
+    --hoc-line-bright: rgba(169, 133, 58, 0.45);
+    --hoc-ivory: #f3ede0;
+    --hoc-ivory-dim: rgba(243, 237, 224, 0.62);
+    --hoc-good: #6fcf97;
+    --hoc-bad: #e07a5f;
+    background-color: var(--hoc-onyx);
+    color: var(--hoc-ivory);
+  }
+
+  @keyframes hocCardFlip {
+    from {
+      transform: rotateY(90deg);
+      opacity: 0;
+    }
+    to {
+      transform: rotateY(0deg);
+      opacity: 1;
+    }
+  }
+
+  .hoc-card-flip {
+    animation: hocCardFlip 0.32s ease forwards;
+  }
+
+  @keyframes hocPulse {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.55;
+    }
+  }
+
+  .hoc-active-pulse {
+    animation: hocPulse 1.8s ease-in-out infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hoc-card-flip,
+    .hoc-active-pulse {
+      animation: none !important;
+    }
+  }
+
+  .hoc-card-row-scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .hoc-card-row-scroll::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Top 100 — scroll regions */
+  .top100-scroll {
+    overflow: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(111, 168, 220, 0.32) transparent;
+  }
+
+  .top100-scroll::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+
+  .top100-scroll::-webkit-scrollbar-track {
+    margin: 4px 0;
+    background: transparent;
+  }
+
+  .top100-scroll::-webkit-scrollbar-thumb {
+    background: rgba(111, 168, 220, 0.28);
+    border-radius: 999px;
+  }
+
+  .top100-scroll::-webkit-scrollbar-thumb:hover {
+    background: rgba(111, 168, 220, 0.48);
+  }
+
+  .top100-scroll-hidden {
+    overflow: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .top100-scroll-hidden::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Game tools — 3D dice */
+  .dice-scene {
+    perspective: 420px;
+    perspective-origin: 50% 35%;
+  }
+
+  .dice-cube {
+    position: relative;
+    transform-style: preserve-3d;
+    transform: rotateX(var(--fx, -20deg)) rotateY(var(--fy, 20deg));
+    will-change: transform;
+  }
+
+  .dice-cube.is-rolling {
+    animation: diceRoll 0.95s cubic-bezier(0.22, 0.68, 0.3, 1) forwards;
+  }
+
+  .dice-face {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 22%;
+    border: 1px solid rgba(122, 98, 40, 0.5);
+    background: linear-gradient(150deg, #f6f7fa 0%, #d3d7df 60%, #b4b8c2 100%);
+    box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.18),
+      inset 0 2px 2px rgba(255, 255, 255, 0.8);
+  }
+
+  @keyframes diceRoll {
+    0% {
+      transform: translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+    }
+    18% {
+      transform: translate3d(-12px, -34px, 0) rotateX(230deg) rotateY(170deg)
+        rotateZ(18deg);
+    }
+    38% {
+      transform: translate3d(11px, -6px, 0) rotateX(400deg) rotateY(320deg)
+        rotateZ(-15deg);
+    }
+    58% {
+      transform: translate3d(-8px, -28px, 0) rotateX(560deg) rotateY(500deg)
+        rotateZ(13deg);
+    }
+    78% {
+      transform: translate3d(5px, -4px, 0) rotateX(700deg) rotateY(650deg)
+        rotateZ(-7deg);
+    }
+    91% {
+      transform: translate3d(0, -14px, 0)
+        rotateX(calc(720deg + var(--fx))) rotateY(calc(720deg + var(--fy)))
+        rotateZ(0deg);
+    }
+    100% {
+      transform: translate3d(0, 0, 0) rotateX(calc(720deg + var(--fx)))
+        rotateY(calc(720deg + var(--fy))) rotateZ(0deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dice-cube.is-rolling {
+      animation: none;
+    }
+  }
+
+  /* Exposed — coin flip */
+  .coin-scene {
+    perspective: 600px;
+  }
+
+  .coin-disc {
+    position: relative;
+    transform-style: preserve-3d;
+    transform: rotateY(var(--fy, 0deg));
+    will-change: transform;
+  }
+
+  .coin-disc.is-flipping {
+    animation: coinFlip 1.7s cubic-bezier(0.22, 0.68, 0.3, 1) forwards;
+  }
+
+  .coin-face {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    border-radius: 9999px;
+    backface-visibility: hidden;
+    border: 3px solid rgba(0, 0, 0, 0.25);
+  }
+
+  .coin-face--back {
+    transform: rotateY(180deg);
+  }
+
+  @keyframes coinFlip {
+    0% {
+      transform: rotateY(0deg) translateY(0) scale(1);
+    }
+    45% {
+      transform: rotateY(calc(var(--fy) * 0.55)) translateY(-26px) scale(1.06);
+    }
+    75% {
+      transform: rotateY(calc(var(--fy) * 0.85)) translateY(-6px) scale(1.02);
+    }
+    100% {
+      transform: rotateY(var(--fy)) translateY(0) scale(1);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .coin-disc.is-flipping {
+      animation: none;
+      transform: rotateY(var(--fy));
+    }
+  }
+
+  /* Rank Up — current turn pulse */
+  @keyframes rankUpTurnPulse {
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 rgba(216, 179, 106, 0.35);
+    }
+    50% {
+      box-shadow: 0 0 0 6px rgba(216, 179, 106, 0);
+    }
+  }
+
+  .rank-up-turn-pulse {
+    animation: rankUpTurnPulse 2.2s ease-in-out infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rank-up-turn-pulse {
+      animation: none;
+    }
+  }
+}
